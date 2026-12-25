@@ -1,4 +1,5 @@
 import doctorsData from "./doctors.json";
+import { withBase } from "../utils/routes";
 
 export interface Doctor {
   slug: string;
@@ -13,7 +14,10 @@ export interface Doctor {
   bio: string[];
 }
 
-export const doctors: Doctor[] = doctorsData as Doctor[];
+export const doctors: Doctor[] = (doctorsData as Doctor[]).map((doctor) => ({
+  ...doctor,
+  img: /^https?:\/\//i.test(doctor.img) ? doctor.img : withBase(doctor.img),
+}));
 
 export function getDoctorBySlug(slug: string): Doctor | undefined {
   return doctors.find((doctor) => doctor.slug === slug);

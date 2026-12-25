@@ -1,5 +1,5 @@
-import { useEffect, type MouseEvent } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState, type MouseEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { ToothMark } from "../components/ToothMark";
+import { SocialModal } from "../components/SocialModal";
 import { doctors, type Doctor } from "../data/doctors";
 import { withBase } from "../utils/routes";
 
@@ -22,6 +23,7 @@ interface DoctorProfilePageProps {
 }
 
 export function DoctorProfilePage({ doctor, onNavigate }: DoctorProfilePageProps) {
+  const [socialOpen, setSocialOpen] = useState(false);
   const otherDoctors = doctors.filter((item) => item.slug !== doctor.slug);
 
   useEffect(() => {
@@ -386,10 +388,14 @@ export function DoctorProfilePage({ doctor, onNavigate }: DoctorProfilePageProps
                 <Clock3 className="text-[#edaa7f]" aria-hidden="true" />
                 همه‌روزه ساعت ۱۰ صبح تا ۸ شب با هماهنگی قبلی
               </div>
-              <a href="#" className="flex items-center gap-4 transition hover:text-white">
+              <button
+                type="button"
+                onClick={() => setSocialOpen(true)}
+                className="flex items-center gap-4 transition hover:text-white"
+              >
                 <AtSign className="text-[#edaa7f]" aria-hidden="true" />
-                nandakhdoon
-              </a>
+                <span dir="ltr">nan_dakhdoon</span>
+              </button>
             </div>
           </div>
 
@@ -399,6 +405,7 @@ export function DoctorProfilePage({ doctor, onNavigate }: DoctorProfilePageProps
           </div>
         </div>
       </footer>
+      <AnimatePresence>{socialOpen && <SocialModal onClose={() => setSocialOpen(false)} />}</AnimatePresence>
     </main>
   );
 }
