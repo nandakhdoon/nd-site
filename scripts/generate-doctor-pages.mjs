@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const rootDir = process.cwd();
@@ -71,4 +71,18 @@ const careDir = path.join(distDir, "care");
 mkdirSync(careDir, { recursive: true });
 writeFileSync(path.join(careDir, "index.html"), renderPage(careTitle, careDescription), "utf-8");
 
-console.log(`Generated ${doctors.length} static doctor pages in dist/doctors/ and dist/care/index.html`);
+writeFileSync(path.join(distDir, "404.html"), templateHtml, "utf-8");
+
+const hasCustomBase = Boolean(process.env.GITHUB_PAGES_BASE?.trim());
+if (!hasCustomBase) {
+  const readyDir = path.join(rootDir, "ready");
+  rmSync(readyDir, { recursive: true, force: true });
+  cpSync(distDir, readyDir, { recursive: true });
+  console.log(
+    `Generated ${doctors.length} static doctor pages, dist/care/index.html, dist/404.html, and synced /ready`
+  );
+} else {
+  console.log(
+    `Generated ${doctors.length} static doctor pages, dist/care/index.html, and dist/404.html`
+  );
+}
