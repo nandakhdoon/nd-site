@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpLeft, X } from "lucide-react";
+import { useModalA11y } from "../utils/useModalA11y";
 
 function InstagramIcon() {
   return (
@@ -32,17 +33,8 @@ function BaleIcon() {
 }
 
 export function SocialModal({ onClose }: { onClose: () => void }) {
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModalA11y({ containerRef: dialogRef, onClose });
 
   return (
     <motion.div
@@ -57,7 +49,9 @@ export function SocialModal({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <motion.div
-        className="relative w-full max-w-md rounded-[2rem] bg-[#faf8f2] p-7 text-[#173f3a] shadow-2xl md:p-9"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="relative w-full max-w-md rounded-[2rem] bg-[#faf8f2] p-7 text-[#173f3a] shadow-2xl focus:outline-none md:p-9"
         initial={{ y: 28, opacity: 0, scale: 0.98 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
         exit={{ y: 20, opacity: 0, scale: 0.98 }}
@@ -67,16 +61,16 @@ export function SocialModal({ onClose }: { onClose: () => void }) {
         <button
           type="button"
           onClick={onClose}
-          className="absolute left-5 top-5 rounded-full p-2 text-[#173f3a] transition hover:bg-[#173f3a]/10"
+          className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full text-[#173f3a] transition hover:bg-[#173f3a]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9e4f33]"
           aria-label="بستن"
         >
-          <X size={20} />
+          <X size={20} aria-hidden="true" />
         </button>
 
         <p className="eyebrow">شبکه‌های اجتماعی</p>
-        <h3 id="social-modal-title" className="mt-2 text-2xl font-black md:text-3xl">
-          همراه ما در <span dir="ltr" className="text-[#c56f50]">@nan_dakhdoon</span>
-        </h3>
+        <h2 id="social-modal-title" className="mt-2 text-2xl font-black md:text-3xl">
+          همراه ما در <span dir="ltr" className="text-[#9e4f33]">@nan_dakhdoon</span>
+        </h2>
         <p className="mt-2.5 text-sm leading-7 text-[#5f6f6a]">
           برای مشاهده نمونه‌کارها، نکات مراقبتی و ارتباط سریع، صفحه یا کانال مورد نظر را انتخاب کنید.
         </p>
@@ -86,7 +80,7 @@ export function SocialModal({ onClose }: { onClose: () => void }) {
             href="https://www.instagram.com/nan_dakhdoon/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between gap-4 rounded-2xl border border-[#173f3a]/15 bg-white px-5 py-4 transition hover:border-[#c56f50] hover:bg-[#fdf5ee]"
+            className="group flex items-center justify-between gap-4 rounded-2xl border border-[#173f3a]/15 bg-white px-5 py-4 transition hover:border-[#c56f50] hover:bg-[#fdf5ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9e4f33]"
           >
             <span className="flex items-center gap-4">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white shadow-sm">
@@ -94,17 +88,17 @@ export function SocialModal({ onClose }: { onClose: () => void }) {
               </span>
               <span>
                 <span className="block text-base font-extrabold text-[#173f3a]">اینستاگرام</span>
-                <span dir="ltr" className="block text-xs font-medium text-[#687873]">@nan_dakhdoon</span>
+                <span dir="ltr" className="block text-xs font-medium text-[#5f6f6a]">@nan_dakhdoon</span>
               </span>
             </span>
-            <ArrowUpLeft size={18} className="text-[#687873] transition group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#c56f50]" aria-hidden="true" />
+            <ArrowUpLeft size={18} className="text-[#5f6f6a] transition group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#9e4f33]" aria-hidden="true" />
           </a>
 
           <a
             href="https://ble.ir/nan_dakhdoon/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between gap-4 rounded-2xl border border-[#173f3a]/15 bg-white px-5 py-4 transition hover:border-[#173f3a] hover:bg-[#eef7f4]"
+            className="group flex items-center justify-between gap-4 rounded-2xl border border-[#173f3a]/15 bg-white px-5 py-4 transition hover:border-[#173f3a] hover:bg-[#eef7f4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173f3a]"
           >
             <span className="flex items-center gap-4">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#00b894] text-white shadow-sm">

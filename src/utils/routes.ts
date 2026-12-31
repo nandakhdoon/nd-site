@@ -9,7 +9,7 @@ export function withBase(path: string): string {
 export function getRoutePath(pathname: string = window.location.pathname): string {
   const basePrefix = normalizedBase.slice(0, -1);
   let route = pathname;
-  if (basePrefix && route.startsWith(basePrefix)) {
+  if (basePrefix && (route === basePrefix || route.startsWith(`${basePrefix}/`))) {
     route = route.slice(basePrefix.length);
   }
   route = route.replace(/\/+$/, "");

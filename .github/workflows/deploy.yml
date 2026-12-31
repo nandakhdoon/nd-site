@@ -38,6 +38,9 @@ jobs:
             npm install
           fi
 
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Build
         env:
           GITHUB_PAGES_BASE: ${{ steps.pages.outputs.base_path }}
