@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowLeft, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock3, AtSign, HeartHandshake, MapPin, Maximize2, Menu, Navigation, Pause, Phone, Play, ShieldCheck, Sparkles, X } from "lucide-react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock3, AtSign, HeartHandshake, MapPin, Maximize2, Menu, Navigation, Phone, ShieldCheck, Sparkles, X } from "lucide-react";
 import { ToothMark } from "./components/ToothMark";
 import { SocialModal } from "./components/SocialModal";
 import { doctors, getDoctorBySlug, type Doctor } from "./data/doctors";
@@ -21,40 +21,34 @@ const services = [
   { number: "۰۸", title: "تشخیص بیماری", text: "معاینه دقیق و چکاپ کامل دهان و دندان برای تشخیص زودرس مشکلات و ضایعات با استفاده از تجهیزات تشخیصی دقیق" },
   { number: "۰۹", title: "روانشناسی کودکان", text: "مدیریت رفتار و کاهش اضطراب کودکان قبل از درمان، برای ایجاد حس امنیت و همکاری بهتر آن‌ها در طول دندانپزشکی" },
 ];
-const faqs = [
-  ["برای اولین مراجعه چه کاری باید انجام دهم؟", "کافی است از طریق فرم نوبت، زمان مناسب را انتخاب کنید. همکاران ما برای هماهنگی و توضیح مدارک لازم با شما تماس می‌گیرند."],
-  ["آیا امکان مشاوره پیش از درمان وجود دارد؟", "بله، تمام درمان‌ها با معاینه کامل، بررسی تصاویر و گفت‌وگو درباره گزینه‌های درمانی، هزینه و زمان‌بندی آغاز می‌شوند."],
-  ["کلینیک چه روزهایی فعال است؟", "شنبه تا پنج‌شنبه از ساعت ۹ تا ۲۰ پذیرای شما هستیم. برای موارد ضروری نیز می‌توانید مستقیما با پذیرش تماس بگیرید."],
-];
-
-// Sample testimonials; replace with verified patient feedback before publishing.
-const reviews = [
+const faqs: { q: string; a: ReactNode }[] = [
   {
-    id: "cosmetic",
-    name: "مریم احمدی",
-    treatment: "مراجعه‌کننده زیبایی",
-    quote: "از برخورد حرفه‌ای تیم تا توضیح دقیق تمام مراحل، همه‌چیز باعث شد بدون استرس درمانم را انجام دهم. نتیجه حتی بهتر از چیزی بود که انتظار داشتم.",
+    q: "برای اولین مراجعه چه کاری باید انجام دهم؟",
+    a: (
+      <>
+        کافی است از طریق شماره‌های بزرگسالان (
+        <a dir="ltr" href="tel:+989013770151" className="font-bold text-[#173f3a] underline decoration-[#edaa7f] underline-offset-4 transition hover:text-[#c56f50]">۰۹۰۱ ۳۷۷ ۰۱۵۱</a>
+        ) یا کودکان (
+        <a dir="ltr" href="tel:+989901303881" className="font-bold text-[#173f3a] underline decoration-[#edaa7f] underline-offset-4 transition hover:text-[#c56f50]">۰۹۹۰ ۱۳۰ ۳۸۸۱</a>
+        ) که در صفحه قرار دارد تماس بگیرید تا همکاران ما زمان مناسب را با شما هماهنگ کنند.
+      </>
+    ),
   },
   {
-    id: "children",
-    name: "سارا رضایی",
-    treatment: "مادر یکی از مراجعین بخش کودکان",
-    quote: "دخترم از دندانپزشکی می‌ترسید، اما صبوری پزشک و برخورد مهربان تیم کمک کرد احساس امنیت کند. برای من مهم بود که به او فرصت بدهند و با زبان خودش توضیح دهند.",
+    q: "آیا امکان مشاوره پیش از درمان وجود دارد؟",
+    a: "بله، تمام درمان‌ها با معاینه کامل، بررسی تصاویر و گفت‌وگو درباره گزینه‌های درمانی، هزینه و زمان‌بندی آغاز می‌شوند.",
   },
   {
-    id: "implant",
-    name: "علی محمدی",
-    treatment: "مراجعه‌کننده ایمپلنت",
-    quote: "پیش از شروع، درباره مراحل درمان و مراقبت‌های بعد از آن کامل صحبت کردیم. هماهنگی منظم جلسات و پاسخ‌گویی به سوال‌هایم باعث شد با خیال راحت‌تری این مسیر را طی کنم.",
-  },
-  {
-    id: "orthodontics",
-    name: "نرگس کریمی",
-    treatment: "مراجعه‌کننده ارتودنسی",
-    quote: "در هر جلسه برای بررسی روند درمان و شنیدن سوال‌هایم وقت گذاشتند. توضیح‌های روشن و پیگیری منظم تیم برایم ارزشمند بود و احساس می‌کردم در تمام مسیر همراه من هستند.",
+    q: "کلینیک چه روزهایی فعال است؟",
+    a: (
+      <>
+        همه‌روزه از ساعت ۱۰ صبح تا ۸ شب با هماهنگی قبلی پذیرای شما هستیم. برای موارد غیر رزرو وقت نیز می‌توانید با شماره ثابت{" "}
+        <a dir="ltr" href="tel:+982122577341" className="font-bold text-[#173f3a] underline decoration-[#edaa7f] underline-offset-4 transition hover:text-[#c56f50]">۰۲۱-۲۲۵۷۷۳۴۱</a>{" "}
+        تماس بگیرید.
+      </>
+    ),
   },
 ];
-
 
 const psychologist = {
   title: "عضو تیم ما، ولی نه دندانپزشک!",
@@ -166,94 +160,6 @@ function DoctorCard({ doctor, index, onNavigate }: { doctor: Doctor; index: numb
   );
 }
 
-function ReviewsSection() {
-  const [activeReview, setActiveReview] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [hasFocus, setHasFocus] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { amount: .35 });
-  const reducedMotion = useReducedMotion();
-  const isAutoRotating = isInView && !isPaused && !isHovered && !hasFocus && !reducedMotion;
-
-  useEffect(() => {
-    if (!isAutoRotating) return;
-    const timer = window.setInterval(() => {
-      setActiveReview((current) => (current + 1) % reviews.length);
-    }, 7000);
-    return () => window.clearInterval(timer);
-  }, [isAutoRotating]);
-
-  const selectReview = (index: number) => {
-    setActiveReview((index + reviews.length) % reviews.length);
-    setIsPaused(true);
-  };
-
-  return (
-    <section
-      id="experience"
-      ref={sectionRef}
-      aria-labelledby="reviews-heading"
-      aria-roledescription="اسلایدر دیدگاه‌ها"
-      className="mx-auto max-w-[1300px] px-5 py-24 md:px-10 md:py-36"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocusCapture={() => setHasFocus(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHasFocus(false);
-      }}
-    >
-      <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
-        <div className="experience-image h-[520px] overflow-hidden rounded-t-[10rem]" style={{ backgroundImage: `url("${withBase("images/experience.jpg")}")` }} role="img" aria-label="گفت‌وگوی دندانپزشک با مراجعه‌کننده در کلینیک" />
-        <div className="min-w-0">
-          <p className="eyebrow">تجربه مراجعین</p>
-          <h2 id="reviews-heading" className="section-title mt-4">آرامش از لحظه ورود</h2>
-          {/* Stacked slides reserve the tallest review's space so the image never shifts. */}
-          <div id="reviews-slides" className="mt-9 grid" aria-live={isAutoRotating ? "off" : "polite"} aria-atomic="true">
-            {reviews.map((review, index) => (
-              <motion.figure
-                key={review.id}
-                className="col-start-1 row-start-1 min-w-0"
-                initial={false}
-                animate={{ opacity: index === activeReview ? 1 : 0, y: reducedMotion || index === activeReview ? 0 : 8 }}
-                transition={{ duration: reducedMotion ? 0 : .3, ease: "easeInOut" }}
-                aria-hidden={index !== activeReview}
-                style={{ pointerEvents: index === activeReview ? "auto" : "none" }}
-              >
-                <blockquote className="border-r-2 border-[#edaa7f] pr-7 text-xl font-medium leading-10 text-[#4e625d] md:text-2xl">«{review.quote}»</blockquote>
-                <figcaption className="mt-6 flex flex-wrap gap-x-2 gap-y-1 leading-7">
-                  <span className="font-bold">{review.name}</span>
-                  <span className="text-[#82908c]">{review.treatment}</span>
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={() => selectReview(activeReview - 1)} aria-label="دیدگاه قبلی" aria-controls="reviews-slides" className="grid h-11 w-11 place-items-center rounded-full border border-[#173f3a]/20 transition hover:bg-[#173f3a] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c56f50]">
-              <ChevronRight size={19} aria-hidden="true" />
-            </button>
-            <div className="flex items-center" role="group" aria-label="انتخاب دیدگاه">
-              {reviews.map((review, index) => (
-                <button type="button" key={review.id} onClick={() => selectReview(index)} aria-label={`نمایش دیدگاه ${review.name}`} aria-pressed={index === activeReview} aria-controls="reviews-slides" className="group flex h-11 items-center justify-center rounded-full px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c56f50]">
-                  <span className={`block h-1.5 rounded-full transition-all motion-reduce:transition-none ${index === activeReview ? "w-9 bg-[#173f3a]" : "w-4 bg-[#173f3a]/20 group-hover:bg-[#173f3a]/50"}`} />
-                </button>
-              ))}
-            </div>
-            <button type="button" onClick={() => selectReview(activeReview + 1)} aria-label="دیدگاه بعدی" aria-controls="reviews-slides" className="grid h-11 w-11 place-items-center rounded-full border border-[#173f3a]/20 transition hover:bg-[#173f3a] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c56f50]">
-              <ChevronLeft size={19} aria-hidden="true" />
-            </button>
-            {!reducedMotion && (
-              <button type="button" onClick={() => setIsPaused((paused) => !paused)} aria-label={isPaused ? "پخش خودکار دیدگاه‌ها" : "توقف پخش خودکار دیدگاه‌ها"} aria-controls="reviews-slides" className="grid h-11 w-11 place-items-center rounded-full text-[#687873] transition hover:bg-[#173f3a]/5 hover:text-[#173f3a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c56f50]">
-                {isPaused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function App() {
   const [route, setRoute] = useState(() => getRoutePath());
   const [menu, setMenu] = useState(false);
@@ -320,11 +226,11 @@ export default function App() {
       <div className="absolute inset-0 bg-gradient-to-l from-[#0c3532]/95 via-[#0c3532]/60 to-[#0c3532]/10" />
       <header className="relative z-20 mx-auto flex max-w-[1400px] items-center justify-between px-5 py-6 md:px-10 lg:px-16">
         <button onClick={() => scrollTo("home")} className="flex items-center gap-3 text-right"><ToothMark /><span className="leading-tight"><b className="block text-xl">نن‌دخدون</b><small className="text-white/65">مرکز تخصصی دندانپزشکی</small></span></button>
-        <nav className="hidden items-center gap-7 text-sm font-semibold lg:flex xl:gap-9"><button onClick={() => scrollTo("services")}>خدمات</button><button onClick={() => scrollTo("doctors")}>پزشکان ما</button><button onClick={() => scrollTo("psychologist")}>روانشناس</button><button onClick={() => scrollTo("about")}>درباره ما</button><button onClick={() => scrollTo("gallery")}>گالری</button><button onClick={() => scrollTo("experience")}>تجربه مراجعین</button><button onClick={() => scrollTo("contact")}>تماس با ما</button></nav>
+        <nav className="hidden items-center gap-7 text-sm font-semibold lg:flex xl:gap-9"><button onClick={() => scrollTo("services")}>خدمات</button><button onClick={() => scrollTo("doctors")}>پزشکان ما</button><button onClick={() => scrollTo("psychologist")}>روانشناس</button><button onClick={() => scrollTo("about")}>درباره ما</button><button onClick={() => scrollTo("gallery")}>گالری</button><button onClick={() => scrollTo("contact")}>تماس با ما</button></nav>
         <button onClick={() => scrollTo("appointments")} className="hidden rounded-full border border-white/40 px-6 py-3 text-sm font-bold transition hover:bg-white hover:text-[#173f3a] sm:block">دریافت نوبت</button>
         <button onClick={() => setMenu(!menu)} className="rounded-full border border-white/30 p-3 lg:hidden" aria-label="منو">{menu ? <X /> : <Menu />}</button>
       </header>
-      <AnimatePresence>{menu && <motion.nav initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="absolute left-5 right-5 top-24 z-30 flex flex-col gap-5 rounded-3xl bg-[#faf8f2] p-7 font-bold text-[#173f3a] shadow-2xl lg:hidden"><button onClick={() => scrollTo("services")}>خدمات</button><button onClick={() => scrollTo("doctors")}>پزشکان ما</button><button onClick={() => scrollTo("psychologist")}>روانشناس</button><button onClick={() => scrollTo("about")}>درباره ما</button><button onClick={() => scrollTo("gallery")}>گالری</button><button onClick={() => scrollTo("experience")}>تجربه مراجعین</button><button onClick={() => scrollTo("contact")}>تماس با ما</button></motion.nav>}</AnimatePresence>
+      <AnimatePresence>{menu && <motion.nav initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="absolute left-5 right-5 top-24 z-30 flex flex-col gap-5 rounded-3xl bg-[#faf8f2] p-7 font-bold text-[#173f3a] shadow-2xl lg:hidden"><button onClick={() => scrollTo("services")}>خدمات</button><button onClick={() => scrollTo("doctors")}>پزشکان ما</button><button onClick={() => scrollTo("psychologist")}>روانشناس</button><button onClick={() => scrollTo("about")}>درباره ما</button><button onClick={() => scrollTo("gallery")}>گالری</button><button onClick={() => scrollTo("contact")}>تماس با ما</button></motion.nav>}</AnimatePresence>
       <div id="home" className="relative z-10 mx-auto flex min-h-[630px] max-w-[1400px] items-end px-5 pb-20 md:min-h-[calc(100vh-100px)] md:items-center md:px-10 md:pb-12 lg:px-16"><motion.div initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }} className="max-w-3xl"><div className="mb-5 flex items-center gap-3 text-sm text-white/75"><span className="h-px w-9 bg-[#edaa7f]" /> اینجا لبخندها ماندگار می‌شوند</div><h1 className="font-black leading-[.94] tracking-[-.055em]"><span className="block text-[clamp(4.7rem,12vw,10rem)] text-[#edaa7f]">نن‌دخدون</span><span className="mt-4 block text-[clamp(2rem,4.2vw,4.5rem)]">بله، درست خوندی 😁</span></h1><p className="mt-7 max-w-xl text-base leading-8 text-white/78 md:text-lg">درمان دقیق، تکنولوژی روز و همراهی صمیمانه؛ برای اینکه تجربه دندانپزشکی شما آرام، روشن و مطمئن باشد.</p><div className="mt-9 flex flex-wrap gap-3"><button onClick={() => scrollTo("appointments")} className="group flex items-center gap-5 rounded-full bg-[#edaa7f] px-7 py-4 font-bold text-[#173f3a] transition hover:bg-white">رزرو نوبت آنلاین <ArrowLeft size={19} className="transition group-hover:-translate-x-1" /></button><a href="tel:02100000000" className="flex items-center gap-3 rounded-full border border-white/35 px-7 py-4 font-bold transition hover:bg-white/10"><Phone size={18} /> تماس با کلینیک</a></div></motion.div></div>
       <motion.div animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 2.2 }} className="absolute bottom-7 left-8 z-10 hidden text-xs text-white/60 md:flex md:items-center md:gap-3"><span className="h-12 w-px bg-white/35" /> برای کشف بیشتر اسکرول کنید</motion.div>
     </section>
@@ -391,9 +297,7 @@ export default function App() {
       </div>
     </section>
 
-    <ReviewsSection />
-
-    <section className="mx-auto max-w-4xl px-5 pb-28 md:px-10 md:pb-36"><div className="text-center"><p className="eyebrow">پرسش‌های متداول</p><h2 className="section-title mt-4">شاید سوال شما هم باشد</h2></div><div className="mt-14 border-t border-[#173f3a]/20">{faqs.map(([q, a]) => <details key={q} className="group border-b border-[#173f3a]/20 py-1"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-lg font-extrabold md:text-xl">{q}<ChevronDown className="shrink-0 transition group-open:rotate-180" /></summary><p className="max-w-2xl pb-7 leading-8 text-[#687873]">{a}</p></details>)}</div></section>
+    <section className="mx-auto max-w-4xl px-5 pb-28 md:px-10 md:pb-36"><div className="text-center"><p className="eyebrow">پرسش‌های متداول</p><h2 className="section-title mt-4">شاید سوال شما هم باشد</h2></div><div className="mt-14 border-t border-[#173f3a]/20">{faqs.map(({ q, a }) => <details key={q} className="group border-b border-[#173f3a]/20 py-1"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-lg font-extrabold md:text-xl">{q}<ChevronDown className="shrink-0 transition group-open:rotate-180" /></summary><p className="max-w-2xl pb-7 leading-8 text-[#687873]">{a}</p></details>)}</div></section>
 
     <footer id="contact" className="bg-[#0d302d] px-5 pb-8 pt-20 text-white md:px-10 md:pt-28"><div className="mx-auto max-w-[1300px]"><div className="grid gap-14 border-b border-white/15 pb-16 md:grid-cols-[1.1fr_.9fr]"><div><div className="flex items-center gap-3"><ToothMark /><b className="text-3xl">نن‌دخدون</b></div><h2 className="mt-9 max-w-2xl text-4xl font-black leading-[1.5] md:text-6xl">لبخند بعدی، می‌تواند لبخند شما باشد.</h2><button onClick={() => scrollTo("appointments")} className="mt-9 inline-flex items-center gap-5 rounded-full bg-[#edaa7f] px-7 py-4 font-bold text-[#173f3a] transition hover:bg-white">دریافت نوبت <CalendarDays size={20} /></button></div><div className="space-y-7 self-end text-white/75"><a href="tel:+982122577341" className="flex items-center gap-4 transition hover:text-white"><Phone className="text-[#edaa7f]" />۰۲۱-۲۲۵۷۷۳۴۱ موارد غیر رزرو وقت</a><div className="space-y-4"><div className="flex items-start gap-4"><MapPin className="mt-1 shrink-0 text-[#edaa7f]" /> تهران، خیابان کلاهدوز (دولت)، ساختمان پزشکان نرگس</div><div className="flex flex-wrap gap-2.5 pr-10" aria-label="مسیریابی"><a href="https://maps.app.goo.gl/FPdRnaCgJ8hoBtsm9" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با گوگل مپ" className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-white transition hover:border-[#edaa7f] hover:bg-[#edaa7f] hover:text-[#173f3a]"><Navigation size={15} className="text-[#edaa7f] transition group-hover:text-[#173f3a]" aria-hidden="true" /> گوگل مپس</a><a href="https://nshn.ir/ac_bv7uXGxuI-C" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با نشان" className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-white transition hover:border-[#edaa7f] hover:bg-[#edaa7f] hover:text-[#173f3a]"><Navigation size={15} className="text-[#edaa7f] transition group-hover:text-[#173f3a]" aria-hidden="true" /> نشان</a><a href="https://balad.ir/p/6go2YO9Hwll6w5" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با بلد" className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-white transition hover:border-[#edaa7f] hover:bg-[#edaa7f] hover:text-[#173f3a]"><Navigation size={15} className="text-[#edaa7f] transition group-hover:text-[#173f3a]" aria-hidden="true" /> بلد</a></div></div><div className="flex items-center gap-4"><Clock3 className="text-[#edaa7f]" />همه‌روزه ساعت ۱۰ صبح تا ۸ شب با هماهنگی قبلی</div><button type="button" onClick={() => setSocialOpen(true)} className="flex items-center gap-4 transition hover:text-white"><AtSign className="text-[#edaa7f]" aria-hidden="true" /> <span dir="ltr">nan_dakhdoon</span></button></div></div><div className="flex flex-col gap-3 pt-7 text-xs text-white/45 sm:flex-row sm:justify-between"><p>© ۱۴۰۵ کلینیک دندانپزشکی نن‌دخدون</p><p>تمام حقوق محفوظ است.</p></div></div></footer>
     <AnimatePresence>{lightbox !== null && <Lightbox index={lightbox} onClose={() => setLightbox(null)} onNavigate={setLightbox} />}</AnimatePresence>
