@@ -195,7 +195,7 @@ export function DoctorProfilePage({ doctor, onNavigate }: DoctorProfilePageProps
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow">تیم پزشکی نن‌دخدون</p>
-              <h2 className="mt-3 text-3xl font-black md:text-4xl">سایر پزشکان کلینیک</h2>
+              <h2 className="mt-3 text-3xl font-black md:text-4xl">سایر پزشکان مرکز</h2>
             </div>
             <a
               href={withBase("/#doctors")}

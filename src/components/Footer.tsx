@@ -135,7 +135,7 @@ export function Footer({ id, className = "", onBook, onOpenSocial, onNavigate }:
         </div>
 
         <div className="flex flex-col gap-3 pt-7 text-xs text-white/75 sm:flex-row sm:justify-between">
-          <p>© ۱۴۰۵ کلینیک دندانپزشکی نن‌دخدون</p>
+          <p>© ۱۴۰۵ مرکز دندانپزشکی نن‌دخدون</p>
           <p>تمام حقوق محفوظ است.</p>
         </div>
       </div>

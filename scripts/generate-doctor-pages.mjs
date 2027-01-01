@@ -66,7 +66,7 @@ for (const doctor of doctors) {
 
 const careTitle = "مراقبت‌های درمانی | اینفوگرافیک راهنمای بیمار | دندانپزشکی نن‌دخدون";
 const careDescription =
-  "راهنمای تصویری و اینفوگرافیک مراقبت‌های پس از جراحی دهان، درمان ریشه، کشیدن دندان کودکان، وارنیش فلوراید، روکش دندان شیری و پرکردگی آمالگام در کلینیک نن‌دخدون.";
+  "راهنمای تصویری و اینفوگرافیک مراقبت‌های پس از جراحی دهان، درمان ریشه، کشیدن دندان کودکان، وارنیش فلوراید، روکش دندان شیری و پرکردگی آمالگام در مرکز نن‌دخدون.";
 const careDir = path.join(distDir, "care");
 mkdirSync(careDir, { recursive: true });
 writeFileSync(path.join(careDir, "index.html"), renderPage(careTitle, careDescription), "utf-8");

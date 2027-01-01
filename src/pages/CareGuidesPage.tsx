@@ -24,7 +24,7 @@ import { useModalA11y } from "../utils/useModalA11y";
 
 export const CARE_PAGE_TITLE = "مراقبت‌های درمانی | اینفوگرافیک راهنمای بیمار | دندانپزشکی نن‌دخدون";
 export const CARE_PAGE_DESCRIPTION =
-  "راهنمای تصویری و اینفوگرافیک مراقبت‌های پس از جراحی دهان، درمان ریشه، کشیدن دندان کودکان، وارنیش فلوراید، روکش دندان شیری و پرکردگی آمالگام در کلینیک نن‌دخدون.";
+  "راهنمای تصویری و اینفوگرافیک مراقبت‌های پس از جراحی دهان، درمان ریشه، کشیدن دندان کودکان، وارنیش فلوراید، روکش دندان شیری و پرکردگی آمالگام در مرکز نن‌دخدون.";
 
 type GuideFilter = "all" | CareGuide["id"];
 
@@ -211,7 +211,7 @@ function InfographicModal({ guide, onClose }: { guide: CareGuide; onClose: () =>
             <div className="flex items-start justify-between gap-4 print:hidden">
               <div className="flex items-center gap-3">
                 <ToothMark />
-                <span className="text-sm font-bold text-white/85">کلینیک دندانپزشکی نن‌دخدون</span>
+                <span className="text-sm font-bold text-white/85">مرکز دندانپزشکی نن‌دخدون</span>
               </div>
               <div className="flex items-center gap-2">
                 <button

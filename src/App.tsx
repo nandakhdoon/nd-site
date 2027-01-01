@@ -30,7 +30,7 @@ import { updatePageMeta } from "./utils/seo";
 import { useModalA11y } from "./utils/useModalA11y";
 
 const HOME_TITLE = "دندانپزشکی نن‌دخدون | لبخند شبیه خودت";
-const HOME_DESCRIPTION = "کلینیک دندانپزشکی نن‌دخدون؛ تجربه‌ای آرام، دقیق و متفاوت برای لبخند شما.";
+const HOME_DESCRIPTION = "مرکز دندانپزشکی نن‌دخدون؛ تجربه‌ای آرام، دقیق و متفاوت برای لبخند شما.";
 
 const services = [
   { number: "۰۱", title: "خدمات کودکان", text: "محیطی شاد و آرام برای فرزندان شما، تا تجربه‌ای بدون ترس و خوشایند از دندانپزشکی داشته باشند و سلامت دهانشان تضمین شود." },
@@ -74,7 +74,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: "بله، تمام درمان‌ها با معاینه کامل، بررسی تصاویر و گفت‌وگو درباره گزینه‌های درمانی، هزینه و زمان‌بندی آغاز می‌شوند.",
   },
   {
-    q: "کلینیک چه روزهایی فعال است؟",
+    q: "مرکز چه روزهایی فعال است؟",
     a: (
       <>
         همه‌روزه از ساعت ۱۰ صبح تا ۸ شب با هماهنگی قبلی پذیرای شما هستیم. برای موارد غیر رزرو وقت نیز می‌توانید با شماره ثابت{" "}
@@ -97,7 +97,7 @@ const psychologist = {
   role: "روانشناس پویشی و روان‌درمانگر کودک و نوجوان",
   highlight: "سابقه ۱۰ سال کار تخصصی",
   credentials: ["درمان اتیسم و اختلالات رشدی", "محقق کودک", "درمانگر پویشی و MBT", "درمانگر Sandplay Therapy"],
-  text: "سلامت روان و دندان به هم پیوند خورده‌اند و ترس یا اضطراب می‌تواند مانع یک درمان موفق شود. خانم سلیمانی با تکنیک‌های تخصصی و بازی‌درمانی، فضای کلینیک را برای کودکان (به‌ویژه کودکان دارای اضطراب یا شرایط خاص) امن و آرام می‌کنند تا درمان بدون اشک و استرس انجام شود.",
+  text: "سلامت روان و دندان به هم پیوند خورده‌اند و ترس یا اضطراب می‌تواند مانع یک درمان موفق شود. خانم سلیمانی با تکنیک‌های تخصصی و بازی‌درمانی، فضای مرکز را برای کودکان (به‌ویژه کودکان دارای اضطراب یا شرایط خاص) امن و آرام می‌کنند تا درمان بدون اشک و استرس انجام شود.",
   img: withBase("images/psychologist.jpg"),
 };
 
@@ -137,7 +137,7 @@ function PsychologistSection({ onBook }: { onBook: () => void }) {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          <p className="eyebrow">روانشناس کلینیک</p>
+          <p className="eyebrow">روانشناس مرکز</p>
           <h2 id="psychologist-heading" className="section-title mt-4">{psychologist.title}</h2>
           <div className="mt-9 rounded-[2rem] border border-[#173f3a]/10 bg-white/75 p-7 backdrop-blur-sm md:p-9">
             <h3 className="text-2xl font-extrabold md:text-3xl">{psychologist.name}</h3>
@@ -171,7 +171,7 @@ function PsychologistSection({ onBook }: { onBook: () => void }) {
 const gallery = [
   { src: withBase("images/gallery-01.jpg"), caption: "اتاق درمان اصلی", span: "sm:col-span-2 sm:row-span-2" },
   { src: withBase("images/gallery-02.jpg"), caption: "ابزارهای استریل", span: "" },
-  { src: withBase("images/gallery-03.jpg"), caption: "پذیرش کلینیک", span: "" },
+  { src: withBase("images/gallery-03.jpg"), caption: "پذیرش مرکز", span: "" },
   { src: withBase("images/gallery-04.jpg"), caption: "یونیت دندانپزشکی", span: "" },
   { src: withBase("images/gallery-05.jpg"), caption: "پروتکل بهداشت", span: "" },
   { src: withBase("images/gallery-06.jpg"), caption: "فضای درمان کودکان", span: "sm:col-span-2" },
@@ -375,7 +375,7 @@ function NotFoundPage({
   useEffect(() => {
     updatePageMeta(
       "صفحه پیدا نشد | دندانپزشکی نن‌دخدون",
-      "صفحه مورد نظر در وب‌سایت کلینیک دندانپزشکی نن‌دخدون پیدا نشد."
+      "صفحه مورد نظر در وب‌سایت مرکز دندانپزشکی نن‌دخدون پیدا نشد."
     );
   }, []);
 
@@ -404,7 +404,7 @@ function NotFoundPage({
           </h1>
           <p className="mt-4 leading-8 text-[#5f6f6a]">
             {isDoctorMissing
-              ? "صفحه معرفی مورد نظر در دسترس نیست. می‌توانید لیست کامل پزشکان کلینیک را در صفحه اصلی مشاهده کنید."
+              ? "صفحه معرفی مورد نظر در دسترس نیست. می‌توانید لیست کامل پزشکان مرکز را در صفحه اصلی مشاهده کنید."
               : "آدرس وارد شده در دسترس نیست یا جابه‌جا شده است. می‌توانید به صفحه اصلی بازگردید یا راهنمای مراقبت‌های درمانی را ببینید."}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -548,7 +548,7 @@ export default function App() {
               <span className="leading-tight">
                 <b className="block whitespace-nowrap text-lg sm:text-xl">نن‌دخدون</b>
                 <small className="hidden whitespace-nowrap text-white/80 sm:block">
-                  کلینیک دندانپزشکی
+                  مرکز دندانپزشکی
                 </small>
               </span>
             </button>
@@ -698,7 +698,7 @@ export default function App() {
                   className="flex items-center gap-3 rounded-full border border-white/35 px-7 py-4 font-bold transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#edaa7f]"
                 >
                   <Phone size={18} aria-hidden="true" />
-                  تماس با کلینیک
+                  تماس با مرکز
                 </a>
               </div>
             </motion.div>
@@ -782,7 +782,7 @@ export default function App() {
               >
                 <SafeImage
                   src={withBase("images/about.jpg")}
-                  alt="فضای آرام و مدرن کلینیک دندانپزشکی نن‌دخدون"
+                  alt="فضای آرام و مدرن مرکز دندانپزشکی نن‌دخدون"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover"

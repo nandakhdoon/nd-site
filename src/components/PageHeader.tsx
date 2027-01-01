@@ -42,7 +42,7 @@ export function PageHeader({
           <span className="leading-tight">
             <b className="block whitespace-nowrap text-lg sm:text-xl">نن‌دخدون</b>
             <small className="hidden whitespace-nowrap text-white/80 sm:block">
-              کلینیک دندانپزشکی
+              مرکز دندانپزشکی
             </small>
           </span>
         </a>
